@@ -33,3 +33,14 @@ resource "aws_lb_target_group_attachment" "web" {
   target_id        = module.ec2.instance_id
   port             = 80
 }
+
+module "rds" {
+  source = "../../modules/rds"
+
+  name                    = "${var.project_name}-${var.environment}"
+  vpc_id                  = module.vpc.vpc_id
+  private_subnet_ids      = module.vpc.private_subnet_ids
+  allowed_sg_ids          = [module.ec2.security_group_id]
+  backup_retention_period = 1
+  skip_final_snapshot     = true
+}
