@@ -1,14 +1,14 @@
 name: Terraform CI
-  on:
+on:
     push:
       branches: [main]
     pull_request:
     workflow_dispatch:
 
-  permissions:
+permissions:
     contents: read
 
-  jobs:
+jobs:
     fmt:
       name: Format check
       runs-on: ubuntu-latest
