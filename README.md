@@ -1,5 +1,5 @@
 # AWS Terraform Infrastructure
-![Terraform CI](https://github.com/devop-Nikita/aws-terraform-infrastructure/actions/workflows/terraform-ci.yml/badge.svg)
+[![Terraform CI](https://github.com/devops-Nikita/aws-terraform-infrastructure/actions/workflows/terraform-ci.yml/badge.svg)](https://github.com/devops-Nikita/aws-terraform-infrastructure/actions/workflows/terraform-ci.yml)
 
 Modular Terraform code for a two-tier web application on AWS: a VPC, an Application Load Balancer, an EC2 web server and a MySQL database on RDS. It has separate `dev` and `prod` environments built from the same modules.
 
