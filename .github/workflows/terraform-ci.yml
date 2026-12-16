@@ -1,0 +1,49 @@
+name: Terraform CI
+  on:
+    push:
+      branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+  permissions:
+    contents: read
+
+  jobs:
+    fmt:
+      name: Format check
+      runs-on: ubuntu-latest
+      steps: 
+        - uses: actions/checkout@v4
+        - uses: hashicorp/setup-terraform@v3
+        - name: terraform fmt
+          run: terraform fmt -check -recursive
+        
+    validate: 
+      name: Validate (${{ matrix.env }})
+      runs-on: ubuntu-latest
+      strategy:
+        matrix:
+          env: [dev, prod]
+      defaults:
+        run:
+          working-directory: envs/${{ matrix.env }}
+      steps:
+        - uses: actions/checkout@v4
+        - uses: hashicorp/setup-terraform@v3
+        - name: terraform init
+          run: terraform init -backend=false
+        - name: terraform validate
+          run: terraform validate
+
+    lint:
+      name: tflint and checkov
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - uses: terraform-linters/setup-tflint@v4
+        - name: tflint
+          run: tflint --recursive
+        - name: checkov security scan
+          run: |
+          pip install checkov
+          checkov -d . --framework terraform --soft-fail
