@@ -1,8 +1,9 @@
 # AWS Terraform Infrastructure
+![Terraform CI](https://github.com/devop-Nikita/aws-terraform-infrastructure/actions/workflows/terraform-ci.yml/badge.svg)
 
 Modular Terraform code for a two-tier web application on AWS: a VPC, an Application Load Balancer, an EC2 web server and a MySQL database on RDS. It has separate `dev` and `prod` environments built from the same modules.
 
-> **Status:** the code is written and validated (`terraform fmt` and `terraform validate`). It has **not** been applied to a live AWS account, so no resources were created.
+> > **Status:** Validated with `terraform fmt`, `terraform validate`, `tflint` and `checkov` on every push (see Actions). Written from patterns I use in production work; not applied to a live AWS account, to avoid cloud costs..
 
 ## Architecture
 
