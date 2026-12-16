@@ -45,5 +45,5 @@ jobs:
           run: tflint --recursive
         - name: checkov security scan
           run: |
-          pip install checkov
-          checkov -d . --framework terraform --soft-fail
+            pip install checkov
+            checkov -d . --framework terraform --soft-fail
