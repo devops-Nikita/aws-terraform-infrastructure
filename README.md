@@ -39,9 +39,8 @@ In `dev` the EC2 instance sits in a public subnet to avoid NAT Gateway cost. In 
 │   ├── alb/    # Load balancer, target group, listener, security group
 │   └── rds/    # MySQL, subnet group, security group, Secrets Manager password
 ├── envs/
-│   ├── dev/    # Low-cost settings
-│   └── prod/   # NAT, Multi-AZ RDS, private app server
-└── docs/
+    ├── dev/    # Low-cost settings
+    └── prod/   # NAT, Multi-AZ RDS, private app server
 ```
 
 ## Dev vs prod
